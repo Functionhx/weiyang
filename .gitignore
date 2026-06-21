@@ -1,0 +1,38 @@
+# ===== 未央 / Weiyang — 防泄密 & 排除大目录 =====
+
+# 🔴 密钥/隐私（绝不提交）
+CowAgent/config.json
+**/config.json
+!CowAgent/config-template.json
+*.credentials.json
+.weixin_cow_credentials.json
+**/.env
+**/.env.*
+!**/.env.example
+
+# 个人工作区/记忆（运行时数据，不入库）
+cow/
+**/cow/
+CowAgent/tmp/
+CowAgent/run/
+
+# Python
+CowAgent/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node / Next.js
+stardust-web/node_modules/
+stardust-web/.next/
+stardust-web/out/
+node_modules/
+
+# 与未央无关的子项目
+cc-wechat-audit/
+
+# 日志/临时
+*.log
+/tmp/
+.DS_Store
