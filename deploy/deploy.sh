@@ -10,15 +10,16 @@ COW="$ROOT/CowAgent"
 [ -f "$ENV_FILE" ] || { echo "❌ 缺少 deploy/weiyang.env（从 weiyang.env.example 复制并填好）"; exit 1; }
 set -a; . "$ENV_FILE"; set +a
 
-echo "==> 1/5 安装 Python（需 3.10–3.12，CowAgent 依赖不兼容 3.13+）"
+echo "==> 1/5 安装系统依赖 + Python（需 3.10–3.12，CowAgent 不兼容 3.13+）"
+sudo apt-get update -y
+sudo apt-get install -y python3-venv python3-dev build-essential ffmpeg
 PY=python3
 ver=$($PY -c 'import sys;print("%d.%d"%sys.version_info[:2])' 2>/dev/null || echo "0")
 case "$ver" in 3.10|3.11|3.12) : ;; *)
-  sudo apt-get update -y
-  sudo apt-get install -y python3.12 python3.12-venv || sudo apt-get install -y python3-venv
+  sudo apt-get install -y python3.12 python3.12-venv python3.12-dev
   PY=$(command -v python3.12 || command -v python3) ;;
 esac
-sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true   # 语音转码
+echo "   using $($PY -V)"
 
 echo "==> 2/5 建虚拟环境 + 装依赖"
 cd "$COW"
